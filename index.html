@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.23-paketB1)</title>
+<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.22-paketB2)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#071126;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff}
 #wrap{position:fixed;inset:0}canvas{width:100%;height:100%;display:block;touch-action:none}
@@ -170,7 +170,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 <div class="ach" id="achList"></div>
 <button id="dailyBtn">📅 Daily Challenge</button>
 <button id="startBtn">▶️ START SAILING</button>
-<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.23-paketB1 · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
+<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB2 · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
 </div></div>
 
 <div class="panel hidden" id="endPanel"><div class="card"><h1 id="endTitle">🌅 DAWN WINS!</h1><p class="sub" id="endText"></p><div id="endStars"></div><button id="againBtn">🔁 PLAY AGAIN</button><div id="endExtra"></div></div></div>
@@ -221,7 +221,7 @@ window.__setQuality=n=>{qLevel=clamp(n,0,2);applyQuality();return window.__quali
 function resize(){DPR=Math.min(devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);gradCache={};}
 addEventListener('resize',()=>{resize();if(typeof updateHUD==='function')updateHUD();});resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist2=(a,b)=>{const dx=a.x-b.x,dz=a.z-b.z;return dx*dx+dz*dz;};
-const BUILD_VERSION='2026.12.22-festival2';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
+const BUILD_VERSION='2026.12.22-paketB2';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
 let camAng=-Math.PI/2;/* sudut kamera chase: mengikuti heading kapal halus, kapal selalu menghadap atas layar */
 /* Cuaca: siklus penuh 3 menit (6 cuaca x 30 dtk), transisi halus 6 dtk.
    clear malam cerah -> sunset senja -> cloudy berawan -> rain hujan -> storm badai petir ringan -> fog kabut. */
@@ -254,8 +254,8 @@ function startAmbience(){if(ambienceOn||!AC)return;ambienceOn=true;try{
   const g=AC.createGain();g.gain.value=g0;const lfo=AC.createOscillator();lfo.frequency.value=lfoF;
   const lg=AC.createGain();lg.gain.value=lfoAmt;lfo.connect(lg);lg.connect(g.gain);
   src.connect(f);f.connect(g);g.connect(masterGain);src.start();lfo.start();};
- mk('lowpass',420,.4,.16,.09,.10);   /* ombak datang-pergi ~11 dtk */
- mk('bandpass',900,.6,.028,.05,.02); /* angin laut lembut */
+ mk("lowpass",420,.4,.07,.09,.04);   /* ombak datang-pergi ~11 dtk */
+ mk("bandpass",900,.6,.012,.05,.008); /* angin laut lembut */
  mk('lowpass',180,.3,.07,.13,.045);  /* debur jauh */
 }catch(e){}}
 function gullCry(){/* camar: dua lengkingan turun, jarang */
@@ -274,26 +274,26 @@ function suling(f,when){/* suling bambu: melodi melengkung lembut */
  tone(f,.85,'sine',.085,when,14);tone(f*2,.6,'sine',.022,when,20);}
 let musicIntensity=0;
 function musicStep(){if(state!=='play'||muted)return;
- /* intensitas naik saat musuh dekat: tempo rasa naik lewat kepadatan + volume */
+ /* MUSIK FESTIVAL RIANG (Rey 22 Des: ganti gamelan lembut): tempo hidup 158ms/langkah,
+    melodi mayor cerah jadi lead, kendang+bass jalan terus, saron cuma kilau latar. */
  let nd=1e9;for(const e of enemies)if(e.state==='chase')nd=Math.min(nd,Math.hypot(e.x-player.x,e.z-player.z));
  musicIntensity=nd<34?2:(nd<58?1:0);
- const seq=[0,2,4,5,7,5,4,2,0,2,4,7,5,4,2,1,0,2,4,5,4,7,5,4,2,4,5,4,2,1,2,0];
- const bar=noteIdx%32,f=SCALE[seq[bar]]*(musicIntensity===2?1.122:1);
- /* kendang pola: dum di 0/8/16/24, tak di sela; makin rapat saat musuh dekat */
- if(bar%8===0)kendang(true,.42);if(bar%4===0)tone(65.4,.5,'sine',.30,0,-18);/* bass festival */
- if(bar%8===4)kendang(false,.24);
- if(musicIntensity>=1&&bar%4===2)kendang(false,.12);
- if(musicIntensity===2&&bar%2===1)kendang(bar%4===1,.10);
- /* saron tiap langkah (ritmis, tidak ngantuk) */
- saron(f,.085+musicIntensity*.025);
- if(bar%2===1)saron(SCALE[seq[(bar+4)%32]]*2,.042);/* balungan atas */
- if(bar%2===0)tone(6200,.05,'square',.012);/* kecek: gemerincing festival */
- if(bar%16===12){kendang(false,.18);kendang(true,.22);}/* isian kendang meriah */
- /* suling melodi tiap awal frasa */
- if(bar===0||bar===8||bar===16||bar===24){const mel=[4,5,7,5,4,2,4,5];mel.forEach((n,i)=>suling(SCALE[n]*2,i*.42));}/* suling lead jelas, bukan ambient */
- if(bar===0)tone(130.81,2.6,'sine',.11);/* gong ageng awal siklus */
- if(bar===16)tone(98,2.2,'sine',.08);
- if(Math.random()<.03)gullCry();
+ /* melodi festival 32 langkah, nada -1 = jeda napas */
+ const mel=[4,5,7,5,4,2,4,-1,5,4,2,1,2,4,-1,-1,4,5,7,7,5,4,5,-1,7,5,4,2,1,2,0,-1];
+ const bar=noteIdx%32,n=mel[bar];
+ if(n>=0){const f=SCALE[n]*2;/* lead cerah: suling + triangle, jelas di depan */
+  tone(f,.30,'triangle',.16);tone(f*2,.18,'sine',.05);suling(f,0);}
+ /* harmoni saron pelan di latar saja, bukan pemeran utama */
+ if(bar%2===0)saron(SCALE[[0,2,4,5][(bar>>2)%4]],.035);
+ /* bass jalan tiap 2 langkah: C-G-A-G pola festival */
+ if(bar%2===0)tone([130.81,98,110,98][(bar>>1)%4],.28,'triangle',.20);
+ /* kendang riang: dum-tak-dum-tak rapat, isian tiap akhir frasa */
+ if(bar%4===0)kendang(true,.40);if(bar%4===2)kendang(false,.26);
+ if(bar%2===1)kendang(false,.10+musicIntensity*.05);
+ if(bar%16===14){kendang(false,.20);kendang(true,.26);}
+ if(bar%2===0)tone(7400,.04,'square',.010);/* kecek gemerincing */
+ if(musicIntensity===2&&bar%4===3)tone(SCALE[7]*2,.16,'triangle',.10);/* aksen tegang saat musuh dekat */
+ if(bar===0)tone(261.63,1.4,'sine',.05);/* gong kecil awal siklus, tidak mendominasi */
  noteIdx++;}
 const sfx={catch:()=>{tone(880,.14,'sine',.18);tone(1318,.22,'sine',.14,.07);},
  gate:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.35,'triangle',.18,i*.11));},
@@ -401,7 +401,7 @@ function togglePause(){if(state==='play'){state='pause';$('pausePanel').classLis
 $('pauseBtn').onclick=()=>{audio();togglePause();};
 $('resumeBtn').onclick=togglePause;
 function startGame(){audio();reset();state='play';$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('pausePanel').classList.add('hidden');
- audio();if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(musicStep,205);musicStep();/* festival laut v2: tempo naik, kendang+bass+suling jelas beda dari ambient lama */}
+ audio();if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(musicStep,158);musicStep();/* festival laut v2: tempo naik, kendang+bass+suling jelas beda dari ambient lama */}
 $('startBtn').onclick=e=>{e.currentTarget.blur();startGame();};$('againBtn').onclick=e=>{e.currentTarget.blur();startGame();};
 function endGame(win,reason){state=win?'win':'lose';if(win){score+=Math.ceil(timeLeft)*10+lives*250;sfx.win();}else sfx.lose();
  updateHUD();$('endTitle').textContent=win?tr('🌅 FAJAR MENANG!','🌅 DAWN WINS!'):tr('🌑 LENTERA PADAM','🌑 THE LANTERN FADES');
@@ -1149,7 +1149,13 @@ try{
   camera.position.set(s.player.x-Math.cos(ca2)*s.cam.back,s.cam.y,s.player.z-Math.sin(ca2)*s.cam.back);
   camera.rotation.order='YXZ';camera.rotation.set(-.62,-ca2-Math.PI/2,0);
   const p=s.player,blink=s.invuln>0&&Math.floor(s.t*14)%2===0;
-  heroWrap.visible=!blink;heroWrap.position.set(p.x,p.y+1.5,p.z);heroWrap.rotation.y=-p.ang+.32;/* offset 3/4 view: layar terbaca, bukan edge-on */
+  heroWrap.visible=!blink;heroWrap.position.set(p.x,p.y+1.5,p.z);
+  /* Kapal tegak searah jalan (Rey 22 Des: offset yaw .32 bikin kapal miring 18° terus).
+     Sisa offset .07 saja biar layar tidak edge-on; roll ombak + miring belok sangat halus. */
+  const dAng=p.ang-(heroWrap.userData.prevAng??p.ang);heroWrap.userData.prevAng=p.ang;
+  heroWrap.userData.lean=((heroWrap.userData.lean||0)+ (Math.max(-.05,Math.min(.05,-dAng*1.6))-(heroWrap.userData.lean||0))*.08);
+  heroWrap.rotation.order='YXZ';heroWrap.rotation.y=-p.ang+.07;
+  heroWrap.rotation.x=Math.sin(p.bob)*.018+heroWrap.userData.lean;heroWrap.rotation.z=Math.sin(p.bob*.7)*.012;
   heroLamp.position.set(p.x,p.y+4.6,p.z);
   s.guardians.forEach((g,i)=>{const o=kalas[i];if(!o)return;
    o.position.set(g.x,3.1,g.z);o.rotation.y=0;/* patung kecil duduk di alas batu */});

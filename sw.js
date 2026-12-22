@@ -1,5 +1,5 @@
 /* Lentera Pertiwi service worker: network-first (selalu dapat versi terbaru), fallback cache saat offline */
-const CACHE='lentera-v3';
+const CACHE='lentera-v4';
 const ASSETS=['./','./index.html','./paketb.js','./manifest.json','./icon-192.png','./icon-512.png','./assets-opt/hero-boat.glb','./assets-opt/guardian-kala.glb','./assets-opt/gate-candi.glb','./lib/three.module.js','./lib/three.core.js','./lib/loaders/GLTFLoader.js','./lib/utils/BufferGeometryUtils.js','./lib/utils/SkeletonUtils.js','./lib/libs/meshopt_decoder.module.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).catch(()=>{}).then(()=>self.skipWaiting())); /* QA fix: SW syntax error, PWA never registered */});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
