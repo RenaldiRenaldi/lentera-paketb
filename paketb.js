@@ -200,45 +200,18 @@ var SPD_MUL = 1, FIRE_CD = 0.75, RANGE = 48, MAX_LIVES = 3, boss = null, curLeve
   const _renderMenu = renderMenu;
 
 
-  /* ---------- musik baru: hangat, melodius, gamelan lembut + pad ---------- */
-  const PENTA = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
-  const MEL = [0, 2, 4, 5, 4, 2, 4, 0, 2, 4, 5, 7, 5, 4, 2, 0, 0, 4, 5, 7, 8, 7, 5, 4, 2, 4, 2, 0, 0, null, 0, null];
-  const CHORDS = [130.81, 146.83, 164.81, 174.61];
-  let mStep = 0;
-  function newMusicStep() {
-    if (state !== 'play' || muted) return;
-    const s = mStep % 32;
-    let nd = 1e9; for (const e of enemies) if (e.state === 'chase') nd = Math.min(nd, Math.hypot(e.x - player.x, e.z - player.z));
-    const bossOn = !!(boss && boss.hp > 0);
-    musicIntensity = bossOn ? 2 : (nd < 34 ? 2 : (nd < 58 ? 1 : 0));
-    if (s % 16 === 0) {
-      const root = CHORDS[((mStep / 16) | 0) % 4];
-      [1, 1.5, 2, 2.5].forEach((r, i) => tone(root * r, 2.6, 'sine', i === 0 ? .075 : .045, i * .02));
-    }
-    const n = MEL[s];
-    if (n !== null && n !== undefined) {
-      const f = PENTA[n % PENTA.length] * 2;
-      saron(f, .05 + musicIntensity * .012);
-      if (s % 8 === 0) suling(f, 0);
-      if (s % 4 === 2) tone(f * 2, .5, 'sine', .016);
-    }
-    if (s % 8 === 0) kendang(true, .22);
-    if (s % 8 === 4) kendang(false, .10);
-    if (musicIntensity >= 1 && s % 4 === 2) tone(5200, .06, 'sine', .010);
-    if (bossOn && s % 2 === 0) tone(65.4, .38, 'sawtooth', .09);
-    if (bossOn && s % 4 === 1) kendang(false, .12);
-    if (Math.random() < .02) gullCry();
-    mStep++;
-  }
-  musicStep = newMusicStep;
-  window.__musicStep = () => mStep;
+  /* ---------- musik: Festival Parade v3 dari index.html ----------
+     DULU di sini ada newMusicStep gamelan lembut yang MENIMPA musicStep index,
+     jadi ganti musik di index tidak pernah terdengar (Rey 22 Des: "music nya blm di ganti" — benar).
+     Override dibuang; musicStep index (brass+drum kit, tanpa gamelan) yang jalan. */
+  window.__musicStep = () => noteIdx;
 
   /* ---------- menu music + tombol harian ---------- */
   setInterval(() => {
     if (state !== 'menu' || muted || !AC) return;
-    const n = SCALE[(Math.random() * 5) | 0];
-    suling(n * 2, 0);
-    if (Math.random() < .35) kendang(false, .07);
+    const n = [587.33, 739.99, 880, 987.77][(Math.random() * 4) | 0];
+    brass(n, .5, .035);
+    if (Math.random() < .35) hat(.02, false);
   }, 1300);
   if (g('dailyBtn')) g('dailyBtn').onclick = () => {
     curLevel = 1; S.tut = S.tut || 1;
