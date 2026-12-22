@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.22-paketB2)</title>
+<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.22-paketB3)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#071126;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff}
 #wrap{position:fixed;inset:0}canvas{width:100%;height:100%;display:block;touch-action:none}
@@ -170,7 +170,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 <div class="ach" id="achList"></div>
 <button id="dailyBtn">📅 Daily Challenge</button>
 <button id="startBtn">▶️ START SAILING</button>
-<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB2 · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
+<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB3 · 🎵 Musik Festival Parade v3 (baru) · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
 </div></div>
 
 <div class="panel hidden" id="endPanel"><div class="card"><h1 id="endTitle">🌅 DAWN WINS!</h1><p class="sub" id="endText"></p><div id="endStars"></div><button id="againBtn">🔁 PLAY AGAIN</button><div id="endExtra"></div></div></div>
@@ -221,7 +221,7 @@ window.__setQuality=n=>{qLevel=clamp(n,0,2);applyQuality();return window.__quali
 function resize(){DPR=Math.min(devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);gradCache={};}
 addEventListener('resize',()=>{resize();if(typeof updateHUD==='function')updateHUD();});resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist2=(a,b)=>{const dx=a.x-b.x,dz=a.z-b.z;return dx*dx+dz*dz;};
-const BUILD_VERSION='2026.12.22-paketB2';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
+const BUILD_VERSION='2026.12.22-paketB3';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
 let camAng=-Math.PI/2;/* sudut kamera chase: mengikuti heading kapal halus, kapal selalu menghadap atas layar */
 /* Cuaca: siklus penuh 3 menit (6 cuaca x 30 dtk), transisi halus 6 dtk.
    clear malam cerah -> sunset senja -> cloudy berawan -> rain hujan -> storm badai petir ringan -> fog kabut. */
@@ -273,27 +273,54 @@ function saron(f,vol){/* saron/gamelan logam: nada + harmonik, decay pendek ritm
 function suling(f,when){/* suling bambu: melodi melengkung lembut */
  tone(f,.85,'sine',.085,when,14);tone(f*2,.6,'sine',.022,when,20);}
 let musicIntensity=0;
+const MUSIC_NAME='Festival Parade v3';window.__musicName=MUSIC_NAME;window.__musicNotes=[];
+/* MUSIK BARU TOTAL (Rey 22 Des 11:34: "music nya blm di ganti"):
+   paketB2 masih saron+suling+kendang (instrumen sama, cuma tempo naik) -> di telinga = musik lama.
+   Festival Parade v3: TANPA gamelan sama sekali. Lead brass sawtooth, drum kit noise
+   (kick/snare/hat), bass jalan, chord stab. Melodi baru 64 langkah di D mayor, 142ms/langkah. */
+let noiseBuf=null;
+function drumNoise(dur,filterType,freq,vol,when=0){if(muted)return;toneCount++;try{const a=audio();if(!a)return;
+ if(!noiseBuf){noiseBuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const ch=noiseBuf.getChannelData(0);
+  for(let i=0;i<ch.length;i++)ch[i]=Math.random()*2-1;}
+ const src=a.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+ const f=a.createBiquadFilter();f.type=filterType;f.frequency.value=freq;
+ const g=a.createGain(),t=a.currentTime+when;
+ g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ src.connect(f);f.connect(g);g.connect(masterGain||a.destination);src.start(t);src.stop(t+dur+.05);}catch(e){}}
+function kick(vol){tone(150,.18,'sine',vol,0,-105);drumNoise(.03,'lowpass',900,vol*.25);}
+function snare(vol){drumNoise(.13,'bandpass',1900,vol);tone(196,.07,'triangle',vol*.35,0,-60);}
+function hat(vol,open){drumNoise(open?.22:.045,'highpass',7500,vol);}
+function brass(freq,dur,vol,when=0){if(muted)return;toneCount++;try{const a=audio();if(!a)return;
+ const t=a.currentTime+when,f=a.createBiquadFilter();f.type='lowpass';
+ f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(1100,t+dur);
+ const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);
+ g.gain.setValueAtTime(vol,t+dur*.65);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ f.connect(g);g.connect(masterGain||a.destination);
+ for(const det of[-6,6]){const o=a.createOscillator();o.type='sawtooth';o.frequency.value=freq;o.detune.value=det;
+  o.connect(f);o.start(t);o.stop(t+dur+.05);}}catch(e){}}
 function musicStep(){if(state!=='play'||muted)return;
- /* MUSIK FESTIVAL RIANG (Rey 22 Des: ganti gamelan lembut): tempo hidup 158ms/langkah,
-    melodi mayor cerah jadi lead, kendang+bass jalan terus, saron cuma kilau latar. */
  let nd=1e9;for(const e of enemies)if(e.state==='chase')nd=Math.min(nd,Math.hypot(e.x-player.x,e.z-player.z));
- musicIntensity=nd<34?2:(nd<58?1:0);
- /* melodi festival 32 langkah, nada -1 = jeda napas */
- const mel=[4,5,7,5,4,2,4,-1,5,4,2,1,2,4,-1,-1,4,5,7,7,5,4,5,-1,7,5,4,2,1,2,0,-1];
- const bar=noteIdx%32,n=mel[bar];
- if(n>=0){const f=SCALE[n]*2;/* lead cerah: suling + triangle, jelas di depan */
-  tone(f,.30,'triangle',.16);tone(f*2,.18,'sine',.05);suling(f,0);}
- /* harmoni saron pelan di latar saja, bukan pemeran utama */
- if(bar%2===0)saron(SCALE[[0,2,4,5][(bar>>2)%4]],.035);
- /* bass jalan tiap 2 langkah: C-G-A-G pola festival */
- if(bar%2===0)tone([130.81,98,110,98][(bar>>1)%4],.28,'triangle',.20);
- /* kendang riang: dum-tak-dum-tak rapat, isian tiap akhir frasa */
- if(bar%4===0)kendang(true,.40);if(bar%4===2)kendang(false,.26);
- if(bar%2===1)kendang(false,.10+musicIntensity*.05);
- if(bar%16===14){kendang(false,.20);kendang(true,.26);}
- if(bar%2===0)tone(7400,.04,'square',.010);/* kecek gemerincing */
- if(musicIntensity===2&&bar%4===3)tone(SCALE[7]*2,.16,'triangle',.10);/* aksen tegang saat musuh dekat */
- if(bar===0)tone(261.63,1.4,'sine',.05);/* gong kecil awal siklus, tidak mendominasi */
+ musicIntensity=(typeof boss!=='undefined'&&boss&&boss.hp>0)||nd<34?2:(nd<58?1:0);
+ /* melodi parade 64 langkah, angka = semitone dari D4, -99 = jeda. Beda total dari seq gamelan lama. */
+ const mel=[12,-99,9,12,14,-99,12,9,7,-99,9,12,9,-99,-99,-99,
+            12,-99,9,12,16,-99,14,12,11,-99,9,11,12,-99,-99,-99,
+            14,-99,12,14,16,-99,19,16,14,-99,12,11,9,-99,11,-99,
+            12,-99,9,11,12,-99,7,9,12,-99,-99,-99,12,-99,-99,-99];
+ const roots=[73.42,98,110,73.42,73.42,98,110,110];/* D G A D | D G A A, per 8 langkah */
+ const bar=noteIdx%64,beat=bar%16,root=roots[(bar>>3)%8];
+ const n=mel[bar];
+ if(n>-99){const f=293.66*Math.pow(2,n/12);brass(f,.24,.13);
+  window.__musicNotes.push(Math.round(f));if(window.__musicNotes.length>256)window.__musicNotes.shift();}
+ /* chord stab brass di aksen parade */
+ if(beat===0||beat===6||beat===8||beat===14){for(const iv of[0,4,7])brass(root*4*Math.pow(2,iv/12),.16,.045);}
+ /* bass jalan: root-fifth-root-oktaf tiap 2 langkah */
+ if(bar%2===0)tone(root*[1,1.5,2,1.5][(bar>>1)%4],.24,'triangle',.22);
+ /* drum kit festival: kick empat lantai + sinkop, snare 2&4, hat tiap 2 langkah */
+ if(beat%4===0||beat===14)kick(.5);
+ if(beat===4||beat===12)snare(.30);
+ if(bar%2===0)hat(.07,beat===14);else hat(.035,false);
+ if(bar>=60)snare(.16+(bar-60)*.05);/* fill akhir siklus */
+ if(musicIntensity===2&&beat%4===2)brass(587.33,.14,.06);/* aksen tegang musuh dekat */
  noteIdx++;}
 const sfx={catch:()=>{tone(880,.14,'sine',.18);tone(1318,.22,'sine',.14,.07);},
  gate:()=>{[523,659,784,1046].forEach((f,i)=>tone(f,.35,'triangle',.18,i*.11));},
@@ -401,7 +428,7 @@ function togglePause(){if(state==='play'){state='pause';$('pausePanel').classLis
 $('pauseBtn').onclick=()=>{audio();togglePause();};
 $('resumeBtn').onclick=togglePause;
 function startGame(){audio();reset();state='play';$('startPanel').classList.add('hidden');$('endPanel').classList.add('hidden');$('pausePanel').classList.add('hidden');
- audio();if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(musicStep,158);musicStep();/* festival laut v2: tempo naik, kendang+bass+suling jelas beda dari ambient lama */}
+ audio();if(musicTimer)clearInterval(musicTimer);musicTimer=setInterval(musicStep,142);musicStep();/* Festival Parade v3: brass+drum kit, TANPA gamelan (Rey: musik lama belum terasa ganti) */}
 $('startBtn').onclick=e=>{e.currentTarget.blur();startGame();};$('againBtn').onclick=e=>{e.currentTarget.blur();startGame();};
 function endGame(win,reason){state=win?'win':'lose';if(win){score+=Math.ceil(timeLeft)*10+lives*250;sfx.win();}else sfx.lose();
  updateHUD();$('endTitle').textContent=win?tr('🌅 FAJAR MENANG!','🌅 DAWN WINS!'):tr('🌑 LENTERA PADAM','🌑 THE LANTERN FADES');
@@ -1166,6 +1193,10 @@ try{
   renderer.render(scene,camera);})();
 }catch(err){console.warn('GLB overlay gagal, fallback prosedural:',err);window.__aiReady=false;}
 </script>
-<script src="paketb.js?v=2026.12.23"></script>
-<script>if("serviceWorker" in navigator){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}</script>
+<script src="paketb.js?v=paketB3"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>{
+ navigator.serviceWorker.register("sw.js?v=paketB3",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{
+  if(reloaded||sessionStorage.getItem("lp-sw-reloaded")==="paketB3")return;reloaded=true;
+  sessionStorage.setItem("lp-sw-reloaded","paketB3");location.reload();});});}</script>
 </body></html>
