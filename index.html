@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
-<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.22-paketB3)</title>
+<title>Lentera Pertiwi: Guardian of the Dawn (v2026.12.22-paketB4)</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#071126;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#fff}
 #wrap{position:fixed;inset:0}canvas{width:100%;height:100%;display:block;touch-action:none}
@@ -65,7 +65,7 @@ button:active{transform:translateY(4px);box-shadow:0 2px 0 #8a4b12}
 #pauseBtn,#muteBtn,#langBtn{z-index:30!important}
 #hurtFlash{position:absolute;inset:0;pointer-events:none;z-index:8;opacity:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,60,60,0) 35%,rgba(255,40,40,.55) 100%);transition:opacity .35s}
 #hurtFlash.on{opacity:1;transition:opacity .05s}
-#toast{position:absolute;top:74px;left:50%;transform:translate(-50%,-16px);background:rgba(8,22,48,.95);border:2px solid #ffd26e;color:#ffe28a;padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:all .3s;max-width:90vw;text-align:center}
+#toast{position:absolute;top:74px;left:50%;transform:translate(-50%,-16px);background:rgba(8,22,48,.95);border:2px solid #ffd26e;color:#ffe28a;padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;opacity:0;pointer-events:none;transition:transform .3s,opacity .3s;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .statsRow{display:flex;gap:12px;justify-content:center;margin:10px 0 6px;font-weight:800;color:#ffe28a;font-size:clamp(14px,2.2vw,18px)}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
@@ -161,7 +161,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 
 <div class="panel" id="startPanel"><div class="card">
 <h1>🏮 LENTERA PERTIWI</h1><div id="subtitle" style="font-size:clamp(18px,3vw,26px);font-weight:800;color:#9fd8ff">Guardian of the Dawn</div>
-<p class="sub" id="menuSub">Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you — blast them with your <b>cannon (FIRE)</b>!</p>
+<p class="sub" id="menuSub">Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!</p>
 <div class="keys" id="menuKeys"><span class="deskOnly">⌨️ WASD / ←↑↓→ Sail &amp; steer</span><span class="deskOnly">🖱️ Mouse aim + click / hold to fire</span><span class="deskOnly">💣 SPACE / F Fire cannon</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Pause</span><span class="deskOnly">🔊 M Sound</span><span class="touchOnly">📱 Left joystick to sail</span><span class="touchOnly">💣 FIRE button</span><span class="touchOnly">⚡ BOOST button</span></div>
 <div class="menutop"><button id="mLang2" class="chipbtn">🌐 ID</button><button id="mMute2" class="chipbtn">🔊 Sound</button></div>
 <div class="statsRow"><span id="mCoins">🪙 0</span><span id="mBest">🏆 0</span></div>
@@ -170,7 +170,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 <div class="ach" id="achList"></div>
 <button id="dailyBtn">📅 Daily Challenge</button>
 <button id="startBtn">▶️ START SAILING</button>
-<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB3 · 🎵 Musik Festival Parade v3 (baru) · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
+<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB4 · 🎵 Musik Festival Parade v3 (baru) · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
 </div></div>
 
 <div class="panel hidden" id="endPanel"><div class="card"><h1 id="endTitle">🌅 DAWN WINS!</h1><p class="sub" id="endText"></p><div id="endStars"></div><button id="againBtn">🔁 PLAY AGAIN</button><div id="endExtra"></div></div></div>
@@ -221,7 +221,7 @@ window.__setQuality=n=>{qLevel=clamp(n,0,2);applyQuality();return window.__quali
 function resize(){DPR=Math.min(devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);gradCache={};}
 addEventListener('resize',()=>{resize();if(typeof updateHUD==='function')updateHUD();});resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist2=(a,b)=>{const dx=a.x-b.x,dz=a.z-b.z;return dx*dx+dz*dz;};
-const BUILD_VERSION='2026.12.22-paketB3';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
+const BUILD_VERSION='2026.12.22-paketB4';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
 let camAng=-Math.PI/2;/* sudut kamera chase: mengikuti heading kapal halus, kapal selalu menghadap atas layar */
 /* Cuaca: siklus penuh 3 menit (6 cuaca x 30 dtk), transisi halus 6 dtk.
    clear malam cerah -> sunset senja -> cloudy berawan -> rain hujan -> storm badai petir ringan -> fog kabut. */
@@ -415,7 +415,7 @@ function applyLang(){$('langBtn').textContent=LANG==='id'?'🌐 EN':'🌐 ID';
  $('pauseBtn').textContent=tr('⏸️ Jeda','⏸️ Pause');$('startBtn').textContent=tr('▶️ MULAI BERLAYAR','▶️ START SAILING');
  $('againBtn').textContent=tr('🔁 MAIN LAGI','🔁 PLAY AGAIN');$('resumeBtn').textContent=tr('▶️ LANJUT','▶️ RESUME');
  $('subtitle').textContent=tr('Penjaga Fajar','Guardian of the Dawn');
- $('menuSub').innerHTML=tr('Perahu lenteramu berlayar di laut miniatur berpulaukan candi kecil. Tangkap <b>5 kunang-kunang emas</b>, antar cahayanya ke <b>3 gerbang candi</b> sebelum fajar (4 menit), hindari <b>zona api patung Kala</b>, dan lawan <b>3 kapal penjaga bajak laut hitam</b> yang mengejarmu — tembak dengan <b>meriam (FIRE)</b>!','Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you — blast them with your <b>cannon (FIRE)</b>!');
+ $('menuSub').innerHTML=tr('Perahu lenteramu berlayar di laut miniatur berpulaukan candi kecil. Tangkap <b>5 kunang-kunang emas</b>, antar cahayanya ke <b>3 gerbang candi</b> sebelum fajar (4 menit), hindari <b>zona api patung Kala</b>, dan lawan <b>3 kapal penjaga bajak laut hitam</b> yang mengejarmu. Tembak dengan <b>meriam (FIRE)</b>!','Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!');
  $('menuKeys').innerHTML=tr('<span class="deskOnly">⌨️ WASD / ←↑↓→ Berlayar &amp; belok</span><span class="deskOnly">🖱️ Bidik mouse + klik / tahan untuk tembak</span><span class="deskOnly">💣 SPASI / F Tembak meriam</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Jeda</span><span class="deskOnly">🔊 M Suara</span><span class="touchOnly">📱 Joystick kiri untuk berlayar</span><span class="touchOnly">💣 Tombol FIRE</span><span class="touchOnly">⚡ Tombol BOOST</span>','<span class="deskOnly">⌨️ WASD / ←↑↓→ Sail &amp; steer</span><span class="deskOnly">🖱️ Mouse aim + click / hold to fire</span><span class="deskOnly">💣 SPACE / F Fire cannon</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Pause</span><span class="deskOnly">🔊 M Sound</span><span class="touchOnly">📱 Left joystick to sail</span><span class="touchOnly">💣 FIRE button</span><span class="touchOnly">⚡ BOOST button</span>');
  $('menuNote').textContent=tr('Prototipe orisinal — perahu lentera, penjaga Kala & gerbang candi adalah aset 3D AI dari Meshy (text-to-3D), dioptimalkan gltf-transform. Props lain prosedural dari kode.','Original prototype — the lantern boat, Kala guardians & temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.');
  $('pauseTitle').textContent=tr('⏸️ JEDA','⏸️ PAUSED');
@@ -1193,10 +1193,10 @@ try{
   renderer.render(scene,camera);})();
 }catch(err){console.warn('GLB overlay gagal, fallback prosedural:',err);window.__aiReady=false;}
 </script>
-<script src="paketb.js?v=paketB3"></script>
+<script src="paketb.js?v=paketB4"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",()=>{
- navigator.serviceWorker.register("sw.js?v=paketB3",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
+ navigator.serviceWorker.register("sw.js?v=paketB4",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{});
  let reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{
-  if(reloaded||sessionStorage.getItem("lp-sw-reloaded")==="paketB3")return;reloaded=true;
-  sessionStorage.setItem("lp-sw-reloaded","paketB3");location.reload();});});}</script>
+  if(reloaded||sessionStorage.getItem("lp-sw-reloaded")==="paketB4")return;reloaded=true;
+  sessionStorage.setItem("lp-sw-reloaded","paketB4");location.reload();});});}</script>
 </body></html>
