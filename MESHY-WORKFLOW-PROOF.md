@@ -49,8 +49,8 @@ fallback so the game never breaks.
   (boat centre, Kala statues on stone islets, candi bentar gates).
 - `qa-ship-zoom.png` — hero boat close-up.
 - `qa-glb-gate.png` — candi bentar gate close-up.
-- `cover-final.png` — entry cover (1920×1080).
-- `demo-video.mp4` — 60–90 s gameplay demo.
+- `cover-paketb4.png` — current entry cover (1920×1080).
+- Demo video: https://youtu.be/lGqhgc6TYqs (69 s, paketB4 gameplay).
 
 Honest gap: screenshots of the Meshy prompt/result/download pages were not
 captured during generation; the account workspace tiles (named by prompt,

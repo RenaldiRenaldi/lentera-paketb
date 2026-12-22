@@ -50,10 +50,10 @@ GLB overlay verified loading (`__aiReady=true`, 7 objects). No page errors.
    but a judge viewing source will see them.
 
 ## Deliverables
-- Playable public link: https://renaldirenaldi.github.io/lentera-pertiwi/
+- Playable public link: https://renaldirenaldi.github.io/lentera-paketb/?v=paketB4
   (GitHub Pages, verified HTTP 200 for page and GLB assets; repo
-  RenaldiRenaldi/lentera-pertiwi). Meshy NOT submitted.
-- `cover-final.png` 1920×1080.
-- `demo-video.mp4` 76 s, 1280×720, full winning run with English captions.
+  RenaldiRenaldi/lentera-paketb). Submitted to Meshy Z-Axis Awards, in review.
+- `cover-paketb4.png` 1920×1080 (current cover).
+- Demo video https://youtu.be/lGqhgc6TYqs — 69 s paketB4 gameplay.
 - `MESHY-WORKFLOW-PROOF.md` — prompts, credits, hashes, optimization.
 - Screenshots: `qa-menu-v4.png`, `qa-visual-v4.png`, `qa-end-v4.png`.
