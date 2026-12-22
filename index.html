@@ -169,7 +169,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 
 <div class="panel" id="startPanel"><div class="card">
 <h1>🏮 LENTERA PERTIWI</h1><div id="subtitle" style="font-size:clamp(18px,3vw,26px);font-weight:800;color:#9fd8ff">Guardian of the Dawn</div>
-<p class="sub" id="menuSub">Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!</p>
+<p class="sub" id="menuSub">Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before the dawn timer runs out (3:00 / 2:30 / 2:50 by level), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!</p>
 <div class="keys" id="menuKeys"><span class="deskOnly">⌨️ WASD / ←↑↓→ Sail &amp; steer</span><span class="deskOnly">🖱️ Mouse aim + click / hold to fire</span><span class="deskOnly">💣 SPACE / F Fire cannon</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Pause</span><span class="deskOnly">🔊 M Sound</span><span class="touchOnly">📱 Left joystick to sail</span><span class="touchOnly">💣 FIRE button</span><span class="touchOnly">⚡ BOOST button</span></div>
 <div class="menutop"><button id="mLang2" class="chipbtn">🌐 ID</button><button id="mMute2" class="chipbtn">🔊 Sound</button></div>
 <div class="statsRow"><span id="mCoins">🪙 0</span><span id="mBest">🏆 0</span></div>
@@ -178,7 +178,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
 <div class="ach" id="achList"></div>
 <button id="dailyBtn">📅 Daily Challenge</button>
 <button id="startBtn">▶️ START SAILING</button>
-<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB4 · 🎵 Musik Festival Parade v3 (baru) · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
+<p class="note" id="buildVersion" style="opacity:.75">Build v2026.12.22-paketB5 · 🎵 Festival Parade music · 3 levels · Kala boss · shop · achievements · PWA</p><p class="note" id="menuNote">Original prototype — the lantern boat, Kala guardians &amp; temple gates are AI 3D assets from Meshy (image-to-3D), optimized with gltf-transform. Other props are procedural code.</p>
 </div></div>
 
 <div class="panel hidden" id="endPanel"><div class="card"><h1 id="endTitle">🌅 DAWN WINS!</h1><p class="sub" id="endText"></p><div id="endStars"></div><button id="againBtn">🔁 PLAY AGAIN</button><div id="endExtra"></div></div></div>
@@ -193,7 +193,7 @@ body.in-menu #muteBtn,body.in-menu #pauseBtn,body.in-menu #langBtn{display:none}
    Renderer 3D canvas sendiri (perspektif + painter's algorithm),
    tanpa dependensi CDN supaya selalu jalan offline.
 
-   ASET AI MESHY (text-to-3D, 21 Des 2026, akun renaldi25oktober):
+   ASET AI MESHY (image-to-3D, 21 Des 2026, akun renaldi25oktober):
    [AI-SLOT-HERO]     assets-opt/hero-boat.glb     (7,2MB->141KB, 5.248 tris)
    [AI-SLOT-GUARDIAN] assets-opt/guardian-kala.glb (10MB->142KB, 14.854 tris)
    [AI-SLOT-GATE]     assets-opt/gate-candi.glb    (15MB->314KB, 18.834 tris)
@@ -229,7 +229,7 @@ window.__setQuality=n=>{qLevel=clamp(n,0,2);applyQuality();return window.__quali
 function resize(){DPR=Math.min(devicePixelRatio||1,Q.dpr);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);gradCache={};}
 addEventListener('resize',()=>{resize();if(typeof updateHUD==='function')updateHUD();});resize();
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist2=(a,b)=>{const dx=a.x-b.x,dz=a.z-b.z;return dx*dx+dz*dz;};
-const BUILD_VERSION='2026.12.22-paketB4';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
+const BUILD_VERSION='2026.12.22-paketB5';const WORLD=150;/* dunia lebih luas 300x300 (Rey maksimalkan): laut dominan, bangunan renggang */
 let camAng=-Math.PI/2;/* sudut kamera chase: mengikuti heading kapal halus, kapal selalu menghadap atas layar */
 /* Cuaca: siklus penuh 3 menit (6 cuaca x 30 dtk), transisi halus 6 dtk.
    clear malam cerah -> sunset senja -> cloudy berawan -> rain hujan -> storm badai petir ringan -> fog kabut. */
@@ -423,9 +423,9 @@ function applyLang(){$('langBtn').textContent=LANG==='id'?'🌐 EN':'🌐 ID';
  $('pauseBtn').textContent=tr('⏸️ Jeda','⏸️ Pause');$('startBtn').textContent=tr('▶️ MULAI BERLAYAR','▶️ START SAILING');
  $('againBtn').textContent=tr('🔁 MAIN LAGI','🔁 PLAY AGAIN');$('resumeBtn').textContent=tr('▶️ LANJUT','▶️ RESUME');
  $('subtitle').textContent=tr('Penjaga Fajar','Guardian of the Dawn');
- $('menuSub').innerHTML=tr('Perahu lenteramu berlayar di laut miniatur berpulaukan candi kecil. Tangkap <b>5 kunang-kunang emas</b>, antar cahayanya ke <b>3 gerbang candi</b> sebelum fajar (4 menit), hindari <b>zona api patung Kala</b>, dan lawan <b>3 kapal penjaga bajak laut hitam</b> yang mengejarmu. Tembak dengan <b>meriam (FIRE)</b>!','Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before dawn (4 minutes), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!');
+ $('menuSub').innerHTML=tr('Perahu lenteramu berlayar di laut miniatur berpulaukan candi kecil. Tangkap <b>5 kunang-kunang emas</b>, antar cahayanya ke <b>3 gerbang candi</b> sebelum timer fajar habis (3:00 / 2:30 / 2:50 per level), hindari <b>zona api patung Kala</b>, dan lawan <b>3 kapal penjaga bajak laut hitam</b> yang mengejarmu. Tembak dengan <b>meriam (FIRE)</b>!','Your lantern boat sails a miniature moonlit sea of tiny temple islands. Catch <b>5 golden fireflies</b>, deliver their light to <b>3 temple gates</b> before the dawn timer runs out (3:00 / 2:30 / 2:50 by level), avoid the <b>Kala statue fire zones</b>, and fight off <b>3 black pirate guard ships</b> chasing you. Blast them with your <b>cannon (FIRE)</b>!');
  $('menuKeys').innerHTML=tr('<span class="deskOnly">⌨️ WASD / ←↑↓→ Berlayar &amp; belok</span><span class="deskOnly">🖱️ Bidik mouse + klik / tahan untuk tembak</span><span class="deskOnly">💣 SPASI / F Tembak meriam</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Jeda</span><span class="deskOnly">🔊 M Suara</span><span class="touchOnly">📱 Joystick kiri untuk berlayar</span><span class="touchOnly">💣 Tombol FIRE</span><span class="touchOnly">⚡ Tombol BOOST</span>','<span class="deskOnly">⌨️ WASD / ←↑↓→ Sail &amp; steer</span><span class="deskOnly">🖱️ Mouse aim + click / hold to fire</span><span class="deskOnly">💣 SPACE / F Fire cannon</span><span class="deskOnly">⚡ SHIFT Boost</span><span class="deskOnly">⏸️ P Pause</span><span class="deskOnly">🔊 M Sound</span><span class="touchOnly">📱 Left joystick to sail</span><span class="touchOnly">💣 FIRE button</span><span class="touchOnly">⚡ BOOST button</span>');
- $('menuNote').textContent=tr('Prototipe orisinal — perahu lentera, penjaga Kala & gerbang candi adalah aset 3D AI dari Meshy (text-to-3D), dioptimalkan gltf-transform. Props lain prosedural dari kode.','Original prototype — the lantern boat, Kala guardians & temple gates are AI 3D assets from Meshy (text-to-3D), optimized with gltf-transform. Other props are procedural code.');
+ $('menuNote').textContent=tr('Prototipe orisinal — perahu lentera, penjaga Kala & gerbang candi adalah aset 3D AI dari Meshy (image-to-3D), dioptimalkan gltf-transform. Props lain prosedural dari kode.','Original prototype — the lantern boat, Kala guardians & temple gates are AI 3D assets from Meshy (image-to-3D), optimized with gltf-transform. Other props are procedural code.');
  $('pauseTitle').textContent=tr('⏸️ JEDA','⏸️ PAUSED');
  $('pauseSub').textContent=tr('Lentera menunggu. Tekan P atau tombol di bawah untuk lanjut.','The lantern waits. Press P or the button below to continue.');
  document.documentElement.lang=LANG;updateHUD();}
